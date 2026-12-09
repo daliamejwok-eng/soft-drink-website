@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POP &amp; SIP Beverages | Metro UI Storefront</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="viewCounter" class="view-counter" aria-label="View code">000 001</div>
+  <button id="topBarToggle" class="topbar-toggle" type="button" onclick="toggleTopBar()">
+    TOP BAR (OR RIGHT-CLICK)
+  </button>
+
+  <nav id="topAppBar" class="top-app-bar" aria-label="Primary Navigation">
+    <div class="appbar-brand">POP &amp; SIP <em>METRO</em></div>
+    <div class="appbar-links">
+      <button type="button" class="appbar-btn active" data-view="home" onclick="showView('home', this)">Home</button>
+      <button type="button" class="appbar-btn" data-view="shop" onclick="showView('shop', this)">Shop</button>
+      <button type="button" class="appbar-btn" data-view="sodas" onclick="showView('sodas', this)">Sodas</button>
+      <button type="button" class="appbar-btn" data-view="juices" onclick="showView('juices', this)">Juices</button>
+      <button type="button" class="appbar-btn" data-view="energy" onclick="showView('energy', this)">Energy &amp; Hydration</button>
+      <button type="button" class="appbar-btn" data-view="experience" onclick="showView('experience', this)">Experience</button>
+      <button type="button" class="appbar-btn" data-view="accessories" onclick="showView('accessories', this)">Accessories</button>
+      <button type="button" class="appbar-btn cart-pill" data-view="cart" onclick="showView('cart', this)">
+        Cart (<span id="cartCount">0</span>)
+      </button>
+    </div>
+  </nav>
+
+  <main id="appRoot" class="metro-container">
+    <!-- VIEW 1: HOMEPAGE -->
+    <section id="view-home" class="metro-view active" data-code="000 001">
+      <div class="home-layout">
+        <aside class="home-sidebar">
+          <h1 class="metro-hero-title">POP &amp; SIP<br /><em>BEVERAGES</em></h1>
+
+          <button type="button" class="metro-outline-btn" onclick="showView('sodas')">
+            <span>Fizzy &amp; Fruit</span>
+          </button>
+          <p class="metro-sub-italic">Explore chilled sodas, tropical juices, and crisp classics</p>
+
+          <button type="button" class="metro-outline-btn" onclick="showView('experience', 'events')">
+            <span>POP &amp; SIP for Events</span>
+          </button>
+          <p class="metro-sub-italic">Stock campus hangouts, parties, and office meetings</p>
+
+          <button type="button" class="metro-outline-btn" onclick="showView('experience', 'photography')">
+            <span>Drink Photography</span>
+          </button>
+          <p class="metro-sub-italic">See crisp pours, cold drops, and @popandsipug shots</p>
+
+          <button type="button" class="metro-outline-btn" onclick="showView('experience', 'switch')">
+            <span>Switch to POP &amp; SIP</span>
+          </button>
+          <p class="metro-sub-italic">Quick UGX pricing, local delivery, and mobile money</p>
+        </aside>
+
+        <div class="home-main">
+          <div class="feature-banner">
+            <div class="feature-banner-text">
+              <span class="banner-tag">CHILLED KAMPALA STOREFRONT</span>
+              <h2>Cold Classic Sodas &amp; Fruit Mixes — <em>from UGX 3,000</em></h2>
+              <p>Browse fizzy favorites, fresh fruit blends, hydration packs, and event crates. Right-click anywhere to open the top navigation bar.</p>
+              <button type="button" class="metro-orange-btn" onclick="showView('shop')">Browse Store</button>
+            </div>
+            <div class="feature-banner-visual">
+              <div class="can-stack">
+                <div class="can-mock orange-can"><span>POP</span><small>CITRUS</small></div>
+                <div class="can-mock teal-can"><span>SIP</span><small>MINT LIME</small></div>
+                <div class="can-mock dark-can"><span>COLA</span><small>POP &amp; SIP</small></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="delivery-row">
+            <div class="delivery-col">
+              <h3 class="amber-italic">Standard Delivery (2–4 hours)</h3>
+              <div class="mini-card">
+                <div class="mini-title">Campus &amp; Hangout Pack</div>
+                <div class="mini-box">CHILLED 6-PACK</div>
+                <button type="button" class="metro-orange-btn small-btn" onclick="showView('sodas')">FIND OUT MORE</button>
+              </div>
+            </div>
+
+            <div class="delivery-col">
+              <h3 class="amber-italic">Same-Day Kampala Drop</h3>
+              <div class="mini-card">
+                <div class="mini-title">Fruit &amp; Berry Mixes</div>
+                <div class="mini-box">FRESH JUICES</div>
+                <button type="button" class="metro-orange-btn small-btn" onclick="showView('juices')">FIND OUT MORE</button>
+              </div>
+            </div>
+
+            <div class="delivery-col">
+              <h3 class="amber-italic">Study &amp; Work Boost</h3>
+              <div class="mini-card">
+                <div class="mini-title">Hydration &amp; Fizz</div>
+                <div class="mini-box">ISOTONIC &amp; WATER</div>
+                <button type="button" class="metro-orange-btn small-btn" onclick="showView('energy')">FIND OUT MORE</button>
+              </div>
+            </div>
+
+            <div class="delivery-col">
+              <h3 class="amber-italic">Party &amp; Table Gear</h3>
+              <div class="mini-card">
+                <div class="mini-title">Coolers &amp; Crates</div>
+                <div class="mini-box">EVENT GEAR</div>
+                <button type="button" class="metro-orange-btn small-btn" onclick="showView('accessories')">FIND OUT MORE</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: SHOP OVERVIEW -->
+    <section id="view-shop" class="metro-view" data-code="009 001">
+      <div class="shop-top-split">
+        <div class="shop-intro">
+          <h1 class="metro-hero-title">SHOP <em>POP &amp; SIP</em><br /><span class="white-badge-word">Beverages</span></h1>
+          <p class="shop-lead">
+            The POP &amp; SIP store brings together everyday sodas, fruit blends, hydration drinks, and party gear at clear UGX prices. Pick what fits your day, add items to your cart, and check out with MTN Mobile Money, Airtel Money, or Cash on Delivery across Kampala.
+          </p>
+        </div>
+        <div class="shop-hero-panel">
+          <div class="panel-badge">READY TO SERVE COLD</div>
+          <h2>Refreshment for Every Table</h2>
+          <p>From afternoon study breaks in Kampala to weekend get-togethers, pick single bottles or full packs in one click.</p>
+          <button type="button" class="metro-orange-btn" onclick="showView('sodas')">Open Full Soda List</button>
+        </div>
+      </div>
+
+      <h2 class="section-italic-center"><em>Featured Drinks &amp; Packs</em></h2>
+      <div id="shopFeaturedGrid" class="card-grid-3"></div>
+      <button type="button" class="side-next-arrow" title="Next section" onclick="showView('sodas')">&gt;</button>
+    </section>
+
+    <!-- VIEW 3: SODAS -->
+    <section id="view-sodas" class="metro-view" data-code="007 001">
+      <div class="view-header-bar">
+        <h2 class="section-italic-title"><em>Sodas &amp; Fizzy Classics</em></h2>
+        <button type="button" class="metro-orange-btn small-btn" onclick="showView('juices')">Next: Juices &gt;</button>
+      </div>
+      <div id="sodasGrid" class="card-grid-4"></div>
+    </section>
+
+    <!-- VIEW 4: JUICES -->
+    <section id="view-juices" class="metro-view" data-code="002 000">
+      <div class="view-header-bar">
+        <h2 class="section-italic-title"><em>Juices &amp; Tropical Blends</em></h2>
+        <button type="button" class="metro-orange-btn small-btn" onclick="showView('energy')">Next: Energy &amp; Hydration &gt;</button>
+      </div>
+      <div id="juicesGrid" class="card-grid-4"></div>
+    </section>
+
+    <!-- VIEW 5: ENERGY & HYDRATION -->
+    <section id="view-energy" class="metro-view" data-code="002 000">
+      <div class="view-header-bar">
+        <h2 class="section-italic-title"><em>Energy &amp; Hydration</em></h2>
+        <button type="button" class="metro-orange-btn small-btn" onclick="showView('experience')">Next: Experience &gt;</button>
+      </div>
+      <div id="energyGrid" class="card-grid-4"></div>
+    </section>
+
+    <!-- VIEW 6: EXPERIENCE SUB-VIEWS -->
+    <section id="view-experience" class="metro-view" data-code="009 001">
+      <div class="exp-tabs">
+        <button type="button" class="exp-tab active" data-exp="photography" onclick="setExperienceTab('photography', this)">Drink Photography</button>
+        <button type="button" class="exp-tab" data-exp="health" onclick="setExperienceTab('health', this)">Everyday Refreshment</button>
+        <button type="button" class="exp-tab" data-exp="switch" onclick="setExperienceTab('switch', this)">Switch to POP &amp; SIP</button>
+        <button type="button" class="exp-tab" data-exp="events" onclick="setExperienceTab('events', this)">Events &amp; Business</button>
+      </div>
+
+      <!-- Sub-view A: Drink Photography -->
+      <div id="exp-photography" class="exp-panel active">
+        <div class="exp-split-top">
+          <div>
+            <h1 class="metro-hero-title">POP &amp; SIP<br /><em>PHOTOGRAPHY</em></h1>
+            <p class="shop-lead">Crisp glass pours, bright citrus colors, and chilled droplets shot for everyday posts and table styling.</p>
+            <span class="white-badge-word">POP &amp; SIP</span>
+          </div>
+          <div class="photo-feature-box">
+            <div class="photo-caption-overlay">SUNSET CITRUS POUR — 330ML CHILLED</div>
+          </div>
+        </div>
+        <div class="exp-split-bottom">
+          <div class="photo-frame-card">
+            <div class="frame-marker">30mm &nbsp;|&nbsp; 22mm</div>
+            <div class="frame-label">GROUP HANGOUT SHOTS</div>
+          </div>
+          <div>
+            <h3 class="exp-subhead"><em>Fresh on @popandsipug</em></h3>
+            <p class="exp-copy">Bright labels and cold condensation make every drink easy to spot on the table. Tag <strong>@popandsipug</strong> when sharing drinks with friends.</p>
+            <h3 class="exp-subhead"><em>Clean Pour &amp; Ice</em></h3>
+            <p class="exp-copy">Chill bottles for at least two hours and pour over clear ice cubes to keep carbonation lively.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-view B: Everyday Refreshment -->
+      <div id="exp-health" class="exp-panel">
+        <div class="exp-split-top">
+          <div>
+            <h1 class="metro-hero-title">EVERYDAY<br /><em>REFRESHMENT</em></h1>
+            <p class="shop-lead">Options for warm afternoons, busy lectures, and relaxed evenings at home without complicated menus.</p>
+            <span class="white-badge-word">POP &amp; SIP</span>
+          </div>
+          <div class="android-style-banner">
+            <div class="banner-pill">CHILLED &amp; READY</div>
+            <h3>Pick Your Pace</h3>
+            <p>Light sparkling water, fruit juice blends, or classic sodas depending on what your day calls for.</p>
+          </div>
+        </div>
+        <div class="exp-two-col">
+          <div class="exp-feature-item">
+            <h3><em>Steady Sipping</em></h3>
+            <p>Smaller 300ml and 330ml sizes work well when you want a quick drink between classes or errands.</p>
+          </div>
+          <div class="exp-feature-item">
+            <h3><em>Easy Sharing</em></h3>
+            <p>Mix citrus, berry, and grape flavors in one cart so everyone at the table gets what they like.</p>
+          </div>
+          <div class="exp-feature-item">
+            <h3><em>Clear UGX Prices</em></h3>
+            <p>Every item lists its price upfront in Ugandan Shillings so you know your total before checkout.</p>
+          </div>
+          <div class="exp-feature-item">
+            <h3><em>Local Payment</em></h3>
+            <p>Pay with MTN Mobile Money, Airtel Money, or Cash on Delivery when your order arrives.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-view C: Switch to POP & SIP -->
+      <div id="exp-switch" class="exp-panel">
+        <div class="switch-layout">
+          <div class="switch-left">
+            <h2 class="exp-subhead"><em>Quick Campus &amp; Home Packs</em></h2>
+            <p class="amber-italic">Simple bundles for study groups and weekend visits</p>
+            <div class="switch-card">PACK OF 6 ASSORTED SODAS — UGX 24,000</div>
+
+            <h2 class="exp-subhead"><em>Fresh Fruit &amp; Mixer Picks</em></h2>
+            <p class="amber-italic">Tropical mango, pineapple, and berry blends</p>
+            <div class="switch-card">CHILLED JUICE DUO — UGX 9,500</div>
+          </div>
+          <div class="switch-right">
+            <p class="exp-copy"><strong>Pick what fits your lineup</strong></p>
+            <span class="white-badge-word">POP &amp; SIP</span>
+            <div class="tall-showcase-box">
+              <div class="showcase-label">SIGNATURE LINEUP</div>
+              <div class="showcase-sub">Sodas • Juices • Hydration</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-view D: Events & Business -->
+      <div id="exp-events" class="exp-panel">
+        <div class="exp-split-top">
+          <div>
+            <h1 class="metro-hero-title">POP &amp; SIP FOR<br /><em>EVENTS &amp; WORK</em></h1>
+            <p class="shop-lead">Reliable drink stock for office meetings, student clubs, birthdays, and small gatherings around Kampala.</p>
+            <span class="white-badge-word">POP &amp; SIP</span>
+          </div>
+          <div class="events-photo-box">
+            <span>TABLE &amp; MEETING STOCK</span>
+          </div>
+        </div>
+        <div class="events-bottom-grid">
+          <div class="events-left-col">
+            <h3 class="exp-subhead"><em>Simple Ordering</em></h3>
+            <p class="exp-copy">Group drinks and accessories in one cart so you do not have to place separate orders for cups, coolers, and bottles.</p>
+            <h3 class="exp-subhead"><em>Practical Sizes</em></h3>
+            <p class="exp-copy">Single bottles for quick stops and multi-packs when hosting guests or team sessions.</p>
+          </div>
+          <div class="events-divider"></div>
+          <div class="events-right-col">
+            <h3 class="amber-italic">Quick Add Picks</h3>
+            <div class="mini-offer-grid">
+              <div class="mini-offer-card">
+                <strong>Classic Cola</strong>
+                <span>UGX 4,000</span>
+                <button type="button" class="metro-orange-btn small-btn" onclick="addToCartByName('Coca-Cola Original')">Add</button>
+              </div>
+              <div class="mini-offer-card">
+                <strong>Mango Nectar</strong>
+                <span>UGX 4,500</span>
+                <button type="button" class="metro-orange-btn small-btn" onclick="addToCartByName('Tropical Mango Nectar')">Add</button>
+              </div>
+              <div class="mini-offer-card">
+                <strong>Party Crate</strong>
+                <span>UGX 88,000</span>
+                <button type="button" class="metro-orange-btn small-btn" onclick="addToCartByName('24-Bottle Party Crate')">Add</button>
+              </div>
+              <div class="mini-offer-card">
+                <strong>Ice Cooler</strong>
+                <span>UGX 45,000</span>
+                <button type="button" class="metro-orange-btn small-btn" onclick="addToCartByName('Insulated Drink Cooler')">Add</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="side-next-arrow" title="Next experience view" onclick="cycleExperienceTab()">&gt;</button>
+    </section>
+
+    <!-- VIEW 7: ACCESSORIES -->
+    <section id="view-accessories" class="metro-view" data-code="001 000">
+      <div class="view-header-bar">
+        <h2 class="section-italic-title"><em>Party Packs &amp; Accessories</em></h2>
+        <button type="button" class="metro-orange-btn small-btn" onclick="showView('cart')">Go to Cart &gt;</button>
+      </div>
+      <div id="accessoriesGrid" class="card-grid-4"></div>
+    </section>
+
+    <!-- VIEW 8: CART & CHECKOUT -->
+    <section id="view-cart" class="metro-view" data-code="008 001">
+      <div class="view-header-bar">
+        <h2 class="section-italic-title"><em>Shopping Cart &amp; Checkout</em></h2>
+        <button type="button" class="metro-orange-btn small-btn" onclick="showView('sodas')">+ Add More Drinks</button>
+      </div>
+
+      <div class="cart-layout">
+        <div class="cart-items-panel">
+          <div id="cartItemsList"></div>
+          <div class="cart-total-bar">
+            <span>Total Amount</span>
+            <strong id="cartTotalDisplay">UGX 0</strong>
+          </div>
+        </div>
+
+        <form id="checkoutForm" class="checkout-panel" onsubmit="submitOrder(event)">
+          <h3 class="amber-italic">Kampala Delivery Details</h3>
+          <label for="custName">Full Name</label>
+          <input id="custName" type="text" placeholder="e.g. Lucia Odhong Gai" required />
+
+          <label for="custPhone">Phone Number</label>
+          <input id="custPhone" type="tel" placeholder="e.g. +256 7XX XXX XXX" required />
+
+          <label for="custLocation">Drop-off Area in Kampala</label>
+          <input id="custLocation" type="text" placeholder="e.g. Makindye / Kansanga / Nakasero" required />
+
+          <label for="custPayment">Payment Method</label>
+          <select id="custPayment" required>
+            <option value="">Choose payment method</option>
+            <option value="MTN Mobile Money">MTN Mobile Money</option>
+            <option value="Airtel Money">Airtel Money</option>
+            <option value="Cash on Delivery">Cash on Delivery</option>
+          </select>
+
+          <button type="submit" class="metro-orange-btn full-btn">Place Order</button>
+          <p id="orderStatusMsg" class="order-status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
